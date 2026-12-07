@@ -1,0 +1,25 @@
+version: "3"
+
+tasks:
+  submodules-update:
+    desc: Update submodules
+    cmds:
+      - git submodule update --init
+      # robotiq_ros has nested submodules of its own
+      - cd services/actuators/robotiq-gripper/src/third_party/robotiq_ros && git submodule update --init --recursive
+
+  submodules-deinit:
+    desc: Deinit submodules
+    cmds:
+      - git submodule deinit --all
+
+  submodules-deinit-force:
+    desc: Deinit submodules forcefully
+    cmds:
+      - git submodule deinit --all --force
+
+  submodules-reset:
+    desc: Reset submodules
+    cmds:
+      - task: submodules-deinit
+      - task: submodules-update

@@ -31,10 +31,10 @@ controlling recording sessions, subprocess-based ROS 2 bag recording, and thread
 ### Configuration
 
 All configuration is loaded from `deployments/<station>/config_data_recorder.yml` (mounted to
-`/workspace/config_data_recorder.yml`). See [Deployment README](../../../deployments/README.md).
+`/workspace/config_data_recorder.yml`). See [Configuration docs](../../../docs/configuration/README.md).
 
 - `url`: FastAPI bind address (default `0.0.0.0:3002`).
 - `output_path`: Base directory for MCAP recordings (default `/workspace/data/raw_episodes`).
 
 Recorded topics are **not** configurable here: they are derived from `config_station.yml`, which is the single source of
-truth for the station's topics. See [Deployment README](../../../deployments/README.md).
+truth for the station's topics. See [Configuration docs](../../../docs/configuration/README.md).

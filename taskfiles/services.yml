@@ -1,0 +1,88 @@
+version: "3"
+
+vars:
+  GIT_COMMIT:
+    sh: git rev-parse HEAD 2>/dev/null || echo "latest"
+  BUILD_VERSION: '{{.BUILD_VERSION | default .GIT_COMMIT}}'
+  BUILD_TARGET: '{{.BUILD_TARGET | default "dev"}}'
+
+tasks:
+  list-services:
+    desc: List all available services
+    cmds:
+      - |
+        echo "Available services:"
+        find services -name "docker-compose.yml" -type f | grep -v "third_party" | xargs -I{} dirname {} | xargs -I{} basename {} | sort
+
+  build:
+    desc: "Build service container (usage: task build SERVICE=name)"
+    preconditions:
+      - sh: '[ -n "{{.SERVICE}}" ]'
+        msg: "SERVICE is required. Usage: task build SERVICE=name"
+    cmds:
+      - |
+        SERVICE_PATH=$(./scripts/find-service.sh "{{.SERVICE}}")
+        cd "$SERVICE_PATH"
+        DOCKER_BUILDKIT=1 docker compose build $([ "${NO_CACHE}" = "1" ] && echo "--no-cache") \
+          --build-arg BUILDKIT_INLINE_CACHE=1 \
+          --build-arg BUILD_TARGET={{.BUILD_TARGET}} \
+          --build-arg BUILD_VERSION={{.BUILD_VERSION}} \
+          --build-arg GIT_COMMIT={{.GIT_COMMIT}}
+
+  start:
+    desc: "Start service container (usage: task start SERVICE=name)"
+    deps: [build]
+    preconditions:
+      - sh: '[ -n "{{.SERVICE}}" ]'
+        msg: "SERVICE is required. Usage: task start SERVICE=name"
+    cmds:
+      - |
+        SERVICE_PATH=$(./scripts/find-service.sh "{{.SERVICE}}")
+        cd "$SERVICE_PATH"
+        docker compose up -d
+
+  stop:
+    desc: "Stop service container (usage: task stop SERVICE=name)"
+    preconditions:
+      - sh: '[ -n "{{.SERVICE}}" ]'
+        msg: "SERVICE is required. Usage: task stop SERVICE=name"
+    cmds:
+      - |
+        SERVICE_PATH=$(./scripts/find-service.sh "{{.SERVICE}}")
+        cd "$SERVICE_PATH"
+        docker compose down
+
+  restart:
+    desc: "Restart service container (usage: task restart SERVICE=name)"
+    cmds:
+      - task: stop
+      - task: start
+
+  logs:
+    desc: "Show service logs (usage: task logs SERVICE=name)"
+    preconditions:
+      - sh: '[ -n "{{.SERVICE}}" ]'
+        msg: "SERVICE is required. Usage: task logs SERVICE=name"
+    cmds:
+      - |
+        if ! docker ps --format '{{`{{.Names}}`}}' | grep -qx "{{.SERVICE}}"; then
+          echo "Error: Container '{{.SERVICE}}' is not running" >&2
+          docker ps --format '  {{`{{.Names}}`}}' | sort
+          exit 1
+        fi
+        docker logs -f {{.SERVICE}}
+
+  exec:
+    desc: "Exec into service container (usage: task exec SERVICE=name)"
+    preconditions:
+      - sh: '[ -n "{{.SERVICE}}" ]'
+        msg: "SERVICE is required. Usage: task exec SERVICE=name"
+    cmds:
+      - |
+        if ! docker ps --format '{{`{{.Names}}`}}' | grep -qx "{{.SERVICE}}"; then
+          echo "Error: Container '{{.SERVICE}}' is not running" >&2
+          echo "Running containers:"
+          docker ps --format '  {{`{{.Names}}`}}' | sort
+          exit 1
+        fi
+        docker exec -it {{.SERVICE}} bash

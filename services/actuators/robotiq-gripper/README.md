@@ -39,7 +39,7 @@ gripper state and subscribes to gripper commands, enabling precise gripper contr
 ### Configuration
 
 All configuration is loaded from a YAML file mounted to `/workspace/config_robotiq_gripper.yml`. See
-[Deployment README](../../../deployments/README.md).
+[Configuration docs](../../../docs/configuration/README.md).
 
 For a single gripper, use a flat YAML. For multiple grippers (e.g. left/right), use top-level keys:
 

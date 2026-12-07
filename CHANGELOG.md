@@ -138,7 +138,8 @@
    - Remove `ros_topics` from `config_data_recorder.yml` — the data-recorder now rejects the key at startup.
    - Declare each camera's calibration stream as an `info.topic` next to its image streams.
    - Add the ROS graph topics under the new `embodiment.other_topics` section as a `ROS_INFRA` entry, and any extra
-     topics you record as `USER_TOPICS` entries. See the [Deployment README](deployments/README.md#recorded-topics) and
+     topics you record as `USER_TOPICS` entries. See the
+     [Configuration docs](docs/configuration/README.md#recorded-topics) and
      `deployments/fr3_duo_example/config_station.yml`.
 8. Give your deployment access to the shared packages:
    - Copy `packages_context_custom_build` of the example station's `Tiltfile` to your deployment's `Tiltfile`.

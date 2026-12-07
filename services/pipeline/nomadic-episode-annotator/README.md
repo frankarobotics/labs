@@ -31,8 +31,8 @@ Read this before enabling the service, and confirm the decision with whoever own
     task name, description, language instructions and task metadata);
   - the episode's task description from `episode_metadata.json`, the episode id and the SHA-256 of the processed file.
 - **Where it goes:** the Nomadic API at `NOMADIC_BASE_URL` (default `https://api-prod.nomadicml.com`), into the
-  `NOMADIC_FOLDER` folder (default `Franka LABS`) of the Nomadic account the station is connected to. Retention and deletion
-  follow that account's terms with Nomadic, not LABS.
+  `NOMADIC_FOLDER` folder (default `Franka LABS`) of the Nomadic account the station is connected to. Retention and
+  deletion follow that account's terms with Nomadic, not LABS.
 - **When:** only when an operator selects **Auto Annotate with Nomadic** for one saved episode. Nothing is sent in the
   background, and uploads or analyses with an uncertain outcome are never retried automatically. Continuing a job from
   the panel never uploads the recording again: it fetches a saved analysis, waits again for a saved upload or annotation
@@ -61,7 +61,7 @@ For the FR3 Duo example station:
 1. Build the image from the repository root: `task build SERVICE=nomadic-episode-annotator`. `BUILD_TARGET` selects
    another target than `dev`. Tilt builds it itself.
 2. In `deployments/fr3_duo_example/.env`, which is gitignored, select the override (see
-   [Optional Services](../../../deployments/README.md#optional-services)):
+   [Optional Services](../../../docs/configuration/README.md#optional-services)):
 
    ```sh
    COMPOSE_FILE=docker-compose.yml:docker-compose.nomadic.yml
@@ -78,11 +78,11 @@ keeps the saved results in `nomadic_annotations/`.
 
 ### Connect from the episode page
 
-On a station without a Nomadic API key, the annotation panel guides the operator through creating an account and
-pasting a key. The annotator checks the key with Nomadic and saves it in the state directory as `station_key.json`.
+On a station without a Nomadic API key, the annotation panel guides the operator through creating an account and pasting
+a key. The annotator checks the key with Nomadic and saves it in the state directory as `station_key.json`.
 
-To disconnect the station or use another key, delete `station_key.json` and restart the annotator. Saved annotations
-are kept.
+To disconnect the station or use another key, delete `station_key.json` and restart the annotator. Saved annotations are
+kept.
 
 For another deployment, copy `docker-compose.nomadic.yml` and adjust its mounts. The service's own `docker-compose.yml`
 runs it standalone against `DATA_ROOT`.
@@ -120,9 +120,9 @@ Nomadic-compatible messages. The contract-based ROS conversion supports the FR3 
 
 ### Configuration
 
-The reference Docker setup works with the defaults below. Keep the state
-directory across container replacement to retain saved results and prevent duplicate submissions. To change a setting
-not referenced in `docker-compose.nomadic.yml`, add it to the service's `environment` there.
+The reference Docker setup works with the defaults below. Keep the state directory across container replacement to
+retain saved results and prevent duplicate submissions. To change a setting not referenced in
+`docker-compose.nomadic.yml`, add it to the service's `environment` there.
 
 | Variable                          | Default                               | When to override                                               |
 | --------------------------------- | ------------------------------------- | -------------------------------------------------------------- |

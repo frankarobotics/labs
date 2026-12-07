@@ -26,7 +26,7 @@ and Tailwind CSS. It enables episode management (create, record, replay, delete)
 
 ### Configuration
 
-All configuration is loaded from `deployments/<station>/config_data_collection.yml` (mounted to `/workspace/config_data_collection.yml`). The `data_collection.url` field determines which port the UI connects to. See [Deployment README](../../../deployments/README.md).
+All configuration is loaded from `deployments/<station>/config_data_collection.yml` (mounted to `/workspace/config_data_collection.yml`). The `data_collection.url` field determines which port the UI connects to. See [Configuration docs](../../../docs/configuration/README.md).
 
 The following environment variables can be set under the `data-collection-ui` service in `docker-compose.dev.yml` if needed:
 

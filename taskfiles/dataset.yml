@@ -1,0 +1,65 @@
+version: "3"
+
+# Usage: docs/datasets/README.md
+
+vars:
+  DOCKER_REGISTRY: '{{.DOCKER_REGISTRY | default "registry.localhost"}}'
+  DOCKER_TAG: '{{.DOCKER_TAG | default "latest"}}'
+  DATA_MOUNT: '{{.DATA_ROOT | default (.Env.DATA_ROOT | default "./data")}}'
+  DEPLOYMENTS_MOUNT: '{{.DEPLOYMENTS_ROOT | default (.Env.DEPLOYMENTS_ROOT | default "./deployments")}}'
+
+tasks:
+  dataset-builder-run:
+    desc: "Run a command inside the dataset-builder container (usage: task dataset-builder-run CMD='uv run pytest')"
+    vars:
+      CMD: '{{.CMD | default "/bin/bash"}}'
+    cmds:
+      - task: build
+        vars: { SERVICE: dataset-builder }
+      - |
+        docker run -it --rm \
+          -v {{.DATA_MOUNT}}:/workspace/data \
+          -v {{.DEPLOYMENTS_MOUNT}}:/workspace/deployments \
+          {{.DOCKER_REGISTRY}}/labs/dataset-builder:{{.DOCKER_TAG}} \
+          {{.CMD}}
+
+  dataset-builder-create:
+    desc: "Build a LeRobot dataset from processed episodes (supports filters: FROM, TO, TASK_DESC, EPISODE_ID, EXCLUDE_ID, LIMIT, INCLUDE_FAILED, DRY_RUN; or explicit INPUT_MCAP)"
+    vars:
+      DATASET_NAME: '{{.DATASET_NAME | default (.Env.DATASET_NAME | default "my-dataset")}}'
+      DEPLOYMENT_DIR: '{{.DEPLOYMENT_DIR | default (.Env.DEPLOYMENT_DIR | default "/workspace/deployments/fr3_duo_example")}}'
+      INPUT_MCAP: '{{.INPUT_MCAP | default ""}}'
+      EPISODES_DIR: '{{.EPISODES_DIR | default ""}}'
+      FROM: '{{.FROM | default ""}}'
+      TO: '{{.TO | default ""}}'
+      TASK_DESC: '{{.TASK_DESC | default ""}}'
+      EPISODE_ID: '{{.EPISODE_ID | default ""}}'
+      EXCLUDE_ID: '{{.EXCLUDE_ID | default ""}}'
+      LIMIT: '{{.LIMIT | default ""}}'
+      DRY_RUN: '{{.DRY_RUN | default ""}}'
+      INCLUDE_FAILED: '{{.INCLUDE_FAILED | default ""}}'
+    preconditions:
+      - sh: '[ -n "{{.DATASET_NAME}}" ]'
+        msg: "DATASET_NAME is required. Usage: task dataset-builder-create DATASET_NAME=..."
+    cmds:
+      - task: build
+        vars: { SERVICE: dataset-builder }
+      - |
+        docker run --rm \
+          -v {{.DATA_MOUNT}}:/workspace/data \
+          -v {{.DEPLOYMENTS_MOUNT}}:/workspace/deployments \
+          {{.DOCKER_REGISTRY}}/labs/dataset-builder:{{.DOCKER_TAG}} \
+          ./entrypoint.sh \
+            --dataset-name {{.DATASET_NAME}} \
+            --deployment-dir {{.DEPLOYMENT_DIR}} \
+            {{if .INPUT_MCAP}}--input {{.INPUT_MCAP}}{{end}} \
+            {{if .EPISODES_DIR}}--episodes-dir {{.EPISODES_DIR}}{{end}} \
+            {{if .FROM}}--from {{.FROM}}{{end}} \
+            {{if .TO}}--to {{.TO}}{{end}} \
+            {{if .TASK_DESC}}--task "{{.TASK_DESC}}"{{end}} \
+            {{if .EPISODE_ID}}--episode-id {{.EPISODE_ID}}{{end}} \
+            {{if .EXCLUDE_ID}}--exclude-id {{.EXCLUDE_ID}}{{end}} \
+            {{if .LIMIT}}--limit {{.LIMIT}}{{end}} \
+            {{if .DRY_RUN}}--dry-run{{end}} \
+            {{if .INCLUDE_FAILED}}--include-failed{{end}} \
+            {{.CLI_ARGS}}

@@ -30,7 +30,7 @@ and demonstration data collection.
 ### Configuration
 
 All configuration is loaded from a YAML file mounted to `/workspace/config_gello.yml`. See
-[Deployment README](../../../deployments//README.md).
+[Configuration docs](../../../docs/configuration/README.md).
 
 For a single GELLO device, use a flat YAML. For multiple devices (e.g. left/right), use top-level keys:
 

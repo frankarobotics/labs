@@ -15,7 +15,6 @@ tasks:
     dir: /tmp/temp
     cmds:
       - |
-        # Check if already installed with correct version
         if command -v jq &> /dev/null; then
           INSTALLED_VERSION=$(jq --version 2>&1 | grep -oP '{{.JQ_VERSION}}' || echo "")
           if [[ "$INSTALLED_VERSION" == "{{.JQ_VERSION}}" ]]; then
@@ -24,7 +23,6 @@ tasks:
           fi
         fi
 
-        # Install
         rm -rf /tmp/temp/*
         if [[ "$CI" == 1 ]];then
           echo ""
@@ -39,7 +37,6 @@ tasks:
     dir: /tmp/temp
     cmds:
       - |
-        # Check if already installed with correct version
         if command -v node &> /dev/null; then
           INSTALLED_VERSION=$(node --version 2>&1 | grep -oP 'v{{.NODE_VERSION}}' || echo "")
           if [[ "$INSTALLED_VERSION" == "v{{.NODE_VERSION}}" ]]; then
@@ -48,22 +45,21 @@ tasks:
           fi
         fi
 
-        # Install
         rm -rf /tmp/temp/*
         if [[ "$CI" == 1 ]];then
           curl -fsSL https://deb.nodesource.com/setup_{{.NODE_VERSION}}.x | bash
           apt-get install -y nodejs
           command -v npx >/dev/null 2>&1 || npm install -g npx
           echo "node: $(node --version)"
-          echo "npm: $(node --version)"
-          echo "npx: $(node --version)"
+          echo "npm: $(npm --version)"
+          echo "npx: $(npx --version)"
         else
           curl -fsSL https://deb.nodesource.com/setup_{{.NODE_VERSION}}.x | sudo bash
           sudo apt-get install -y nodejs
           sudo command -v npx >/dev/null 2>&1 || sudo npm install --force -g npx
           echo "node: $(node --version)"
-          echo "npm: $(node --version)"
-          echo "npx: $(node --version)"
+          echo "npm: $(npm --version)"
+          echo "npx: $(npx --version)"
         fi
 
   ruff:
@@ -71,7 +67,6 @@ tasks:
     dir: /tmp/temp
     cmds:
       - |
-        # Check if already installed with correct version
         if command -v ruff &> /dev/null; then
           INSTALLED_VERSION=$(ruff --version 2>&1 | grep -oP '{{.RUFF_VERSION}}' || echo "")
           if [[ "$INSTALLED_VERSION" == "{{.RUFF_VERSION}}" ]]; then
@@ -80,7 +75,6 @@ tasks:
           fi
         fi
 
-        # Install
         uv tool install ruff@{{.RUFF_VERSION}}
 
   shfmt:
@@ -88,7 +82,6 @@ tasks:
     dir: /tmp/temp
     cmds:
       - |
-        # Check if already installed with correct version
         if command -v shfmt &> /dev/null; then
           INSTALLED_VERSION=$(shfmt --version 2>&1 | grep -oP '{{.SHFMT_VERSION}}' || echo "")
           if [[ "$INSTALLED_VERSION" == "{{.SHFMT_VERSION}}" ]]; then
@@ -97,7 +90,6 @@ tasks:
           fi
         fi
 
-        # Install
         rm -rf /tmp/temp/*
         if [[ "$CI" == 1 ]];then
           wget -nv -O shfmt https://github.com/mvdan/sh/releases/download/{{.SHFMT_VERSION}}/shfmt_{{.SHFMT_VERSION}}_linux_amd64
@@ -115,7 +107,6 @@ tasks:
     dir: /tmp/temp
     cmds:
       - |
-        # Check if already installed with correct version
         if command -v tilt &> /dev/null; then
           INSTALLED_VERSION=$(tilt version 2>&1 | grep -oP '{{.TILT_VERSION}}' || echo "")
           if [[ "$INSTALLED_VERSION" == "{{.TILT_VERSION}}" ]]; then
@@ -124,7 +115,6 @@ tasks:
           fi
         fi
 
-        # Install
         rm -rf /tmp/temp/*
         if [[ "$CI" == 1 ]];then
           echo ""
@@ -140,7 +130,6 @@ tasks:
     desc: Install uv
     cmds:
       - |
-        # Check if already installed with correct version
         if command -v uv &> /dev/null; then
           INSTALLED_VERSION=$(uv --version 2>&1 | grep -oP '{{.UV_VERSION}}' || echo "")
           if [[ "$INSTALLED_VERSION" == "{{.UV_VERSION}}" ]]; then
@@ -149,7 +138,6 @@ tasks:
           fi
         fi
 
-        # Install
         if [[ "$CI" == 1 ]];then
           curl -LsSf https://astral.sh/uv/{{.UV_VERSION}}/install.sh | UV_INSTALL_DIR=/usr/local/bin sh
         else
@@ -162,7 +150,6 @@ tasks:
     desc: Install yq
     cmds:
       - |
-        # Check if already installed with correct version
         if command -v yq &> /dev/null; then
           INSTALLED_VERSION=$(yq --version 2>&1 | grep -oP '{{.YQ_VERSION}}' || echo "")
           if [[ "$INSTALLED_VERSION" == "{{.YQ_VERSION}}" ]]; then
@@ -171,7 +158,6 @@ tasks:
           fi
         fi
 
-        # Install
         if [[ "$CI" == 1 ]];then
           curl -LO https://github.com/mikefarah/yq/releases/download/v{{.YQ_VERSION}}/yq_linux_amd64
           chmod +x yq_linux_amd64
