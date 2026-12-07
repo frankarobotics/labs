@@ -231,4 +231,4 @@ tmp
 *.tar
 
 # Structurizr Lite cache
-docs/.structurizr/
+docs/architecture/.structurizr/

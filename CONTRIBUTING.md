@@ -28,10 +28,14 @@ Then wire the new service into a new example deployment.
 
 ### PR checklist
 
-- `task pre-commit-check` passes at the repo root if you changed shared files.
-- No secrets in commits (tokens, robot IPs meant to be private, keys, etc.).
-- Docs/configs updated when behavior changes.
-- Commits are signed off (see DCO below).
+CI runs on every pull request and checks the first three items:
+
+- `task pre-commit-check` passes (formatting, linting, Markdown links).
+- No secrets in commits (tokens, keys, private robot IPs). Scanned with gitleaks; robot IPs are not detected, so check
+  configs yourself.
+- Every commit is signed off by its author (see DCO below). Check locally with
+  `bash scripts/check-dco.sh origin/main..HEAD`.
+- Docs and configs are updated when behavior changes.
 
 ## License
 

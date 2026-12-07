@@ -46,7 +46,7 @@ start/stop commands to the Data Recorder service, and keeps device health up to 
 ### Configuration
 
 All configuration is loaded from `deployments/<station>/config_data_collection.yml` (mounted to
-`/workspace/config_data_collection.yml`). See [Deployment README](../../../deployments/README.md).
+`/workspace/config_data_collection.yml`). See [Configuration docs](../../../docs/configuration/README.md).
 
 Device definitions come from the station YAML files, and episode listings are derived from the episode directories on
 disk at runtime.
@@ -61,4 +61,4 @@ disk at runtime.
 - `url`: Base URL of the data-recorder REST API (default `http://localhost:3002`).
 - `request_timeout`: HTTP request timeout in seconds.
 
-See [Deployment README](../../../deployments/README.md).
+See [Configuration docs](../../../docs/configuration/README.md).

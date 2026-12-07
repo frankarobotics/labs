@@ -34,7 +34,7 @@ odometry and high-bandwidth stereo data streams for robotics applications.
 ### Configuration
 
 All configuration is loaded from a YAML file mounted to `/workspace/config_zed_camera.yml`. See
-[Deployment README](../../../deployments/README.md).
+[Configuration docs](../../../docs/configuration/README.md).
 
 The config uses a list under `zed-cameras`, with one entry per camera. Each entry has a `ros2_launch_args` sub-dict
 (passed as launch arguments to `zed_camera.launch.py`) and remaining keys written to a ROS 2 params override file:

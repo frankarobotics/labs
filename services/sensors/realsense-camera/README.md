@@ -34,7 +34,7 @@ configurable profiles and real-time visualization tools.
 ### Configuration
 
 All configuration is loaded from a YAML file mounted to `/workspace/config_realsense_camera.yml`. See
-[Deployment README](../../../deployments/README.md).
+[Configuration docs](../../../docs/configuration/README.md).
 
 Two formats are supported:
 

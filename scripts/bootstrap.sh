@@ -2,7 +2,8 @@
 
 set -e
 
-# Install task
+cd "$(dirname "$0")/.."
+
 TASK_VERSION="v3.44.1"
 TASK_PATH=~/.local/bin
 TASK_COMPLETION_PATH=~/.bash-completion/completions

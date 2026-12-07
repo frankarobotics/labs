@@ -43,7 +43,7 @@ MCAP with reversible metadata, and optionally deletes the raw payload after a su
 ### Configuration
 
 All configuration is loaded from `deployments/<station>/config_data_processor.yml` (mounted to
-`/workspace/config_data_processor.yml`). See [Deployment README](../../../deployments/README.md).
+`/workspace/config_data_processor.yml`). See [Configuration docs](../../../docs/configuration/README.md).
 
 **`data_processor` section** — service settings:
 
@@ -58,4 +58,4 @@ All configuration is loaded from `deployments/<station>/config_data_processor.ym
 - `url`: Base URL of the data-collection REST API (default `http://localhost:3001`).
 - `request_timeout`: HTTP request timeout in seconds.
 
-See [Deployment README](../../../deployments/README.md).
+See [Configuration docs](../../../docs/configuration/README.md).
